@@ -1,0 +1,39 @@
+id = "pctl"
+name = "PCTL"
+version = "0.1.0"
+min_herdr_version = "0.9.5"
+description = "Project roles and outcomes over Herdr sessions"
+platforms = ["macos", "linux"]
+
+[[startup]]
+command = ["pctl", "hook", "startup"]
+
+[[actions]]
+id = "sessions"
+title = "List project sessions"
+contexts = ["workspace"]
+command = ["pctl", "session", "list"]
+
+[[events]]
+on = "pane.agent_status_changed"
+command = ["pctl", "hook", "pane.agent_status_changed"]
+
+[[events]]
+on = "pane.agent_detected"
+command = ["pctl", "hook", "pane.agent_detected"]
+
+[[events]]
+on = "pane.exited"
+command = ["pctl", "hook", "pane.exited"]
+
+[[panes]]
+id = "tasks"
+title = "Task board"
+placement = "popup"
+command = ["pctl", "task", "list", "--watch"]
+
+[[panes]]
+id = "inbox"
+title = "Inbox"
+placement = "popup"
+command = ["pctl", "inbox", "list", "--watch"]

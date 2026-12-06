@@ -1,0 +1,14 @@
+# A trimmed `herdr --default-config`: the same shape, but `clear_pane` has a default on
+# `prefix+u`, which is one of PCTL's keys. Proves `pctl keys --check` sees a default that
+# collides, and that `--install` leaves that key alone.
+[keys]
+# help = "prefix+?"
+# settings = "prefix+s"
+# detach = "prefix+q"
+# switch_tab = "prefix+1..9"
+# close_tab = "prefix+shift+x"
+# clear_pane = "prefix+u"
+# toggle_sidebar = "prefix+b"
+
+[server]
+# headless_cols = 120

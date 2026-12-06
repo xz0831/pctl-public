@@ -1,0 +1,65 @@
+{
+  "renderer": 2,
+  "records": [
+    {
+      "type": "summary",
+      "sessionId": "s",
+      "summary": "Earlier context"
+    },
+    {
+      "type": "user",
+      "sessionId": "s",
+      "message": {
+        "role": "user",
+        "content": "Question"
+      }
+    },
+    {
+      "type": "assistant",
+      "sessionId": "s",
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Answer"
+          }
+        ]
+      }
+    }
+  ],
+  "turns": [
+    {
+      "index": 0,
+      "role": "person",
+      "at": null,
+      "first": 0,
+      "parts": 1,
+      "blocks": [
+        {
+          "kind": "text",
+          "html": "<section data-b=\"0\" data-src=\"0-8\"><p>Question</p></section>\n"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "role": "agent",
+      "at": null,
+      "first": 0,
+      "parts": 1,
+      "blocks": [
+        {
+          "kind": "text",
+          "html": "<section data-b=\"0\" data-src=\"0-6\"><p>Answer</p></section>\n"
+        }
+      ],
+      "status": {
+        "at": null,
+        "fields": [],
+        "reply": {},
+        "context": {}
+      }
+    }
+  ]
+}

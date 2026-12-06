@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PCTL login</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PCTL">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EFF0F1">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/app.css">
+<body class="auth-page">
+<main>
+<h1>PCTL login</h1>
+<p>This device stays signed in for 30 days. Use extends it.</p>
+<p>At your computer, press <strong>ctrl+b Q</strong> in PCTL and scan the QR within 60 seconds. You can also paste the running listener's access token below.</p>
+<p id="status" role="status">Checking this browser…</p>
+<form id="login" hidden><label for="token">Access token</label><input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Log in</button></form>
+</main>
+<script src="/login.js"></script>
+</body>
+</html>

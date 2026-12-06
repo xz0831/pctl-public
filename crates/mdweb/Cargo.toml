@@ -1,0 +1,16 @@
+[package]
+name = "mdweb"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Document rendering and discussion routes for an authenticated host"
+
+[dependencies]
+mdv = { path = "../mdv" }
+serde_json = "1"
+getrandom = "0.3"
+sha2 = "=0.10.9"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3.23"

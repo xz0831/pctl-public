@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PCTL</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PCTL">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EFF0F1">
+<script src="/theme-init.js"></script>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/mobile.css">
+</head>
+<body>
+<header class="bar">
+  <button id="nav-toggle" aria-label="Open navigation" aria-expanded="false" hidden>☰</button><a id="home" href="/">PCTL</a>
+  <button id="back" type="button" aria-label="Back" hidden>‹</button><span id="view-title"></span><button id="to-pane" type="button" aria-label="Open terminal preview" hidden>Terminal</button><button id="session-artifacts" aria-label="Session artifacts" hidden>▱</button>
+  <span id="artifact-document-title" hidden></span><button id="artifact-document-close" aria-label="Close document and return to conversation" hidden>×</button><span id="artifact-heading" hidden>Artifacts</span><button id="artifact-filters-toggle" aria-label="Artifact filters" aria-expanded="false" hidden>☷</button><button id="artifact-close" aria-label="Close artifacts" hidden>×</button><span id="terminal-feedback"></span><span id="where" role="status"></span>
+  <details id="menu"><summary aria-label="Menu">⋯</summary><div class="menu-items">
+    <label class="theme-picker">Theme <select id="theme" aria-label="Theme"><option value="auto">Automatic</option></select></label>
+    <label>Computer <select id="machine"><option value="">Local</option></select></label>
+    <button id="open-memory">Memory</button><button id="open-gallery">Gallery</button><button id="reload">Refresh</button><button id="forget">Log out</button>
+  </div></details>
+</header>
+<section id="login" hidden>
+  <p id="login-error" role="alert" hidden></p>
+  <p>Scan the QR from <kbd>ctrl+b Q</kbd> on your computer, or enter the access token.</p>
+  <label for="token">Access token</label>
+  <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button id="save">Log in</button>
+</section>
+<button id="nav-scrim" aria-label="Close navigation" hidden></button><aside id="list" hidden>
+  <div class="navigation-tools"><a id="nav-home" href="/">PCTL</a><button id="nav-close" aria-label="Close navigation">×</button></div><button id="nav-artifacts">Artifacts</button>
+  <div class="navigation-filters"><select id="navigation-owner" aria-label="Navigation computer"><option value="*">All computers</option></select><input id="session-search" type="search" aria-label="Find a session" placeholder="Find a session" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="needs-you" type="button" aria-pressed="false">Needs you</button></div>
+  <p id="host-status" role="status" hidden>Some computers are loading or unavailable. <button id="host-retry">Retry</button></p>
+  <nav id="projects" aria-label="Projects"></nav><p id="navigation-empty" role="status" hidden>No matching sessions</p><h1 id="project-title">Projects</h1>
+  <div id="items"><ul id="sessions" class="sessions"></ul><h2>Documents</h2><ul id="documents"></ul></div>
+  <div id="statusline"><span id="status-counts" role="status"></span><button id="jump-blocked" type="button" hidden></button></div>
+</aside>
+<output id="viewport-debug" hidden></output>
+<main id="content"><section id="view" hidden>
+  <div id="session-ops" role="group" aria-label="Session">
+    <button type="button" data-op="start">Restart</button>
+    <button type="button" data-op="shell">Exit to shell</button>
+    <details id="more-ops"><summary aria-label="Session menu">⋯</summary><div class="menu-items">
+      <span id="session-status" role="status"></span>
+      <button type="button" data-op="main">Set as project main</button>
+      <div id="session-lifecycle" role="group" aria-label="Session lifecycle">
+        <button type="button" data-op="stop">Stop…</button>
+        <button type="button" data-op="restart">Restart…</button>
+        <button type="button" data-op="end">End…</button>
+        <button type="button" data-op="remove">Remove from the list…</button>
+      </div>
+    </div></details>
+  </div>
+  <div id="conversation" data-look="B" hidden></div><div id="conversation-nav" role="group" aria-label="Conversation navigation"><button id="conversation-previous" type="button" aria-label="Previous request" title="Previous request" hidden>↑</button><button id="conversation-retry" type="button" hidden>↓ Retry</button><button id="conversation-new" type="button" hidden>↓ Latest</button></div>
+  <pre id="screen"></pre>
+  <button id="jump-latest" hidden>Jump to latest</button><small id="selection-held" hidden>Selection held · clear it to resume output</small>
+  <div id="composer">
+  <div id="chat-status" hidden></div>
+  <div id="answer-scrim"></div><div id="waiting-controls"><div id="answer" role="group" aria-label="Answer the dialog" hidden></div>
+  <div id="terminal-controls">
+  <div id="keys" role="group" aria-label="Terminal keys">
+    <button type="button" data-key="Escape" disabled>Esc</button>
+    <button type="button" data-key="Tab" disabled>Tab</button>
+    <button type="button" data-key="C-c" disabled>^C</button>
+    <button type="button" data-key="Enter" aria-label="Enter" disabled>⏎</button>
+    <button type="button" data-key="Left" aria-label="Left arrow" disabled>←</button>
+    <button type="button" data-key="Up" aria-label="Up arrow" disabled>↑</button>
+    <button type="button" data-key="Down" aria-label="Down arrow" disabled>↓</button>
+    <button type="button" data-key="Right" aria-label="Right arrow" disabled>→</button>
+  </div>
+  </div></div>
+  <label id="send-target" for="text">Input recipient</label>
+  <div class="input-row"><textarea id="text" rows="1" placeholder="Message…" autocapitalize="off"></textarea>
+  <div class="input-actions"><button id="send">Send</button></div></div>
+  <span id="note" role="status"></span>
+  </div>
+</section>
+<dialog id="attachment-preview" aria-label="Image attachment"><button id="attachment-close" type="button" aria-label="Close image">×</button><img id="attachment-image" alt=""></dialog>
+<section id="memory" hidden><h1 id="memory-title">Memory</h1><p id="memory-status" role="status"></p><article id="memory-body" class="md"></article><h2>Files</h2><ul id="memory-files"></ul><section id="memory-recent"><h2>Recent changes (14 days)</h2><ul id="memory-changes"></ul></section></section>
+<section id="gallery" hidden><h1 id="artifacts-title" hidden>Artifacts</h1><input id="artifact-search" type="search" aria-label="Search artifacts" placeholder="Search artifacts"><div id="artifact-filters" hidden><select id="artifact-owner" aria-label="Artifact owner"><option value="*">All devices</option></select><div class="gallery-filters"><label>Kind <select id="gallery-kind"><option value="">All kinds</option><option value="document">Documents</option><option value="page">Pages</option><option value="image">Images</option><option value="pdf">PDFs</option><option value="other">Other files</option></select></label><label hidden><input id="gallery-done" type="checkbox"> Show Done</label></div></div><p id="gallery-status" role="status" hidden><span id="gallery-status-text"></span> <button id="gallery-project" hidden>Project documents</button></p><ul id="gallery-items"></ul></section>
+<section id="document" hidden><div class="reader-tools statusbar"><span id="r-documentTitle"></span><button id="r-return" hidden>Return</button><button id="r-toggle" aria-controls="r-tree" aria-expanded="false">Browse</button><button id="r-answerStatus">Questions</button></div><div class="reader-notice"><span id="r-readingState" role="status"></span><span id="r-source"></span></div>
+    <aside class="tree" id="r-tree" aria-label="Files" aria-hidden="true">
+      <div class="tree-head"><nav id="r-crumbs" class="crumbs" aria-label="Browsing folder"></nav><div class="root-name"><button id="r-up" aria-label="Up to parent folder">↑ Up</button><span id="r-rootName"></span><button id="r-closeFiles" aria-label="Back to preview">×</button></div><input id="r-filter" type="search" aria-label="Find a file" placeholder="Find a name in this folder" autocomplete="off"></div>
+      <div class="browse-columns"><section class="parent-folder" aria-label="Parent directory"><div id="r-parentName" class="folder-name"></div><ul class="tree-list" id="r-parent"></ul></section><section class="current-folder" aria-label="Current directory"><ul class="tree-list" id="r-list"></ul></section></div>
+    </aside>
+    <div class="scrim" id="r-scrim"></div>
+    <main class="reader" id="r-reader"><div class="page"><details id="r-details"><summary>Details</summary><time id="r-shown"></time><label id="artifact-recipient-label" hidden>Send questions to <select id="artifact-recipient"><option value="">Choose a showing session</option></select></label><div class="paper-label"><span id="r-viewKind">Document</span><span id="r-paperTitle">Read</span></div><div class="format-notice" id="r-formatNotice" hidden><a class="original-link" id="r-originalLink" hidden>Open original</a><p id="r-originalNote"></p><p id="r-formatReason" role="status"></p></div><div class="meta" id="r-meta"></div></details><article class="md" id="r-doc"></article></div></main>
+    <aside hidden class="context-pane" aria-label="Selected context and replies">
+      <div class="context-heading"><h2>Selected context</h2><strong id="r-contextNumber">—</strong></div>
+      <p id="r-contextExcerpt">Select a paragraph number to see its text here.</p>
+      <button id="r-contextAsk" class="primary" disabled>Ask about this paragraph</button>
+      <p id="r-askNote" hidden></p>
+      <div class="receipt-heading"><span>Replies</span><span id="r-receiptCount">0</span></div>
+      <div class="receipts" id="r-receipts"><p>No questions yet.</p></div>
+      <p>Replies keep your place in the document.</p><p class="shortcut" id="r-contextKeys"><kbd>A</kbd> Ask · <kbd>B</kbd> Back to reading</p>
+    </aside>
+  <div class="selection-shelf"><div class="shelf-context"><span id="r-selectedNumber">—</span><span id="r-selectedLabel">Select a paragraph</span></div><span class="shortcut" id="r-shelfKeys"><kbd>Enter</kbd> Paragraph actions · <kbd>A</kbd> Ask · <kbd>B</kbd> Back to reading</span><button id="r-refresh">Refresh</button><button id="r-selectionAction" class="primary" disabled>Copy / Ask</button></div>
+  <dialog class="workbench" id="r-workbench" aria-labelledby="r-workbenchTitle"><div class="workbench-head"><h2 id="r-workbenchTitle">Paragraph actions</h2><button id="r-closeWorkbench">Back to reading</button></div><div id="r-workbenchBody"></div></dialog></section></main>
+<script src="/purify.js"></script><script src="/reader.js"></script><script src="/app.js"></script>
+</body>
+</html>

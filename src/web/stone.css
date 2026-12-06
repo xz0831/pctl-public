@@ -1,0 +1,32 @@
+/* Approved Stone roles. The web has one palette, with device or explicit appearance. */
+:root {
+  color-scheme:light; color:var(--ink);
+  accent-color:var(--ink); caret-color:var(--ink);
+  scrollbar-color:var(--ink) var(--line); background:var(--ground);
+  --ground:#EFF0F1; --line:#D5D7DA; --rule:#9EA2A8;
+  --ink:#1A1B1D; --ink2:#565A60; --selected:#E3E5E7; --code:#E6E8EA;
+  --button-bg:#1F2124; --button-fg:#F2F3F4; --unresolved:#A12B2B;
+  --scrim:color-mix(in srgb,var(--ink) 25%,transparent);
+  --scrim-strong:color-mix(in srgb,var(--ink) 35%,transparent);
+  --font-body:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --font-mono:ui-monospace,'SF Mono',Menlo,'D2Coding',monospace;
+
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme:dark;
+    --ground:#2F3033; --line:#4C4E53; --rule:#7C8087;
+    --ink:#E9EAEC; --ink2:#B4B7BD; --selected:#3A3B3F; --code:#38393D;
+    --button-bg:#E9EAEC; --button-fg:#2F3033; --unresolved:#F09090;
+    --scrim:color-mix(in srgb,var(--ground) 60%,transparent);
+    --scrim-strong:color-mix(in srgb,var(--ground) 75%,transparent);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --ground:#2F3033; --line:#4C4E53; --rule:#7C8087;
+  --ink:#E9EAEC; --ink2:#B4B7BD; --selected:#3A3B3F; --code:#38393D;
+  --button-bg:#E9EAEC; --button-fg:#2F3033; --unresolved:#F09090;
+  --scrim:color-mix(in srgb,var(--ground) 60%,transparent);
+  --scrim-strong:color-mix(in srgb,var(--ground) 75%,transparent);
+}

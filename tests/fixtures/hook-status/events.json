@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "source": "https://code.claude.com/docs/en/hooks",
+  "description": "Official-schema replays with invented content; not recorded from a live harness.",
+  "events": {
+    "start": {"hook_event_name":"SessionStart","source":"startup"},
+    "submit": {"hook_event_name":"UserPromptSubmit","prompt":"SYNTHETIC_PROMPT_DO_NOT_PERSIST"},
+    "stop": {"hook_event_name":"Stop","stop_hook_active":false,"background_tasks":[],"session_crons":[],"last_assistant_message":"SYNTHETIC_ANSWER_DO_NOT_PERSIST"},
+    "permission": {"hook_event_name":"Notification","notification_type":"permission_prompt","message":"SYNTHETIC_NOTIFICATION_DO_NOT_PERSIST"},
+    "idle_notice": {"hook_event_name":"Notification","notification_type":"idle_prompt"},
+    "continued_stop": {"hook_event_name":"Stop","stop_hook_active":true,"background_tasks":[],"session_crons":[]},
+    "failure": {"hook_event_name":"StopFailure"},
+    "end": {"hook_event_name":"SessionEnd","reason":"prompt_input_exit"},
+    "child_stop": {"hook_event_name":"SubagentStop","agent_type":"","agent_id":"synthetic-child","stop_hook_active":false},
+    "unknown": {"hook_event_name":"SYNTHETIC_UNKNOWN_EVENT"}
+  }
+}

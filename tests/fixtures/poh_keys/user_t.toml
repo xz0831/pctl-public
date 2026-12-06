@@ -1,0 +1,10 @@
+# A person's Herdr config: a setting, and `prefix+t` already bound to a tab action.
+# `pctl keys --check` must report the collision; `--install` must leave the line alone.
+[theme]
+name = "gruvbox"
+
+[keys]
+# Prefix-mode actions
+help = "prefix+?"
+close_tab = "prefix+t"
+new_tab = "prefix+c"

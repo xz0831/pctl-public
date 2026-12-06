@@ -1,0 +1,13 @@
+# Add to ~/.config/pctl/config.toml. `pctl jobs` shows the next run.
+[jobs]
+notify = "<a session or front door that should hear about failures>"
+
+[[jobs]]
+name = "dreaming"
+session = "memory-dream"                       # a visible PCTL session started in the memory folder
+prompt = "Read ~/agent-memory/DREAMING.md and do it. The last run is the last line of ~/agent-memory/DREAMING-LOG.md."
+continue_prompt = "Continue the Dreaming run."  # sent after a usage-limit pause
+when = { weekly = "Mon 06:00" }                # or { daily = "06:00" } or { after_rest_minutes = 120 }
+start_if_stopped = true
+done_log = "~/agent-memory/DREAMING-LOG.md"     # done when this grows and HEAD moves
+progress_timeout_minutes = 60

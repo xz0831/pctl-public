@@ -1,0 +1,48 @@
+[package]
+name = "pctl"
+version = "0.13.2"
+edition = "2024"
+rust-version = "1.99"
+description = "Small guarded tmux project-agent manager prototype"
+license = "MIT"
+
+[workspace]
+members = ["crates/mdv", "crates/mdweb"]
+
+[features]
+# A PDF is drawn in its cell by a renderer inside pctl (pure Rust, run in a child process).
+default = ["pdf"]
+pdf = ["dep:hayro"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive", "env"] }
+crossterm = { version = "=0.29.0", features = ["use-dev-tty"] }
+fs2 = "0.4"
+hayro = { version = "=0.8.0", optional = true }
+libc = "0.2"
+qrcodegen = "1.8.0"
+sha2 = "=0.10.9"
+mdv = { path = "crates/mdv" }
+mdweb = { path = "crates/mdweb" }
+ratatui = { version = "=0.30.2", default-features = false, features = ["crossterm", "layout-cache"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+unicode-width = "0.2"
+unicode-normalization = "0.1"
+uuid = { version = "1.18", features = ["v4", "serde"] }
+ruzstd = "0.9.1"
+twox-hash = { version = "=2.1.5", default-features = false, features = ["alloc", "xxhash3_64"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+png = "0.18.1"
+x11rb = { version = "0.14", features = ["shape"] }
+zbus = { version = "6.1.0", default-features = false, features = ["default-rt", "proxy"] }
+
+[dev-dependencies]
+tempfile = "3.23"
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
